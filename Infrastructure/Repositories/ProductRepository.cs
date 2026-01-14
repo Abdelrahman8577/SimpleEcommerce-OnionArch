@@ -19,6 +19,13 @@ public class ProductRepository
         return await query.ToListAsync();
     }
 
+    public async Task<Product?> GetByIdAsync(int id)
+    {
+        return await _context.Products
+            .Include(p => p.Category) // Include للكاتيجوري
+            .FirstOrDefaultAsync(p => p.Id == id);
+    }
+
     public async Task<bool> ExistsAsync(int id)
         => await _context.Products.AnyAsync(p => p.Id == id);
 }

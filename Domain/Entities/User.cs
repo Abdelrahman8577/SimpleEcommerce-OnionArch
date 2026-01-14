@@ -9,8 +9,13 @@ public class User
     public string Name { get; set; }
 
     [Required]
+    public string PasswordHash { get; set; } = null!;
+
+    [Required]
     [EmailAddress]
     public string Email { get; set; }
+
+
 
     [JsonIgnore]
     public ICollection<Wishlist> Wishlists { get; set; } = new List<Wishlist>();
